@@ -1,0 +1,7 @@
+{
+  "name": "PlengChet Music app",
+  "description": "An emotionally intelligent AI music streaming platform with a built-in DJ chat and an advanced AI Karaoke Studio for personalized vocal coaching.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
