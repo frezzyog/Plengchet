@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect, useRef } from 'react';
+import ReactPlayer from 'react-player';
 import { Song, KaraokeState, UserVocalAnalysis } from '../types';
 import { Visualizer } from './Visualizer';
 import { getVocalCoachFeedback } from '../geminiService';
@@ -35,73 +36,23 @@ export const KaraokeStudio: React.FC<Props> = ({ song, isSocialMode = false, onC
   const [lineProgress, setLineProgress] = useState(0);
   const [instrumentalVolume, setInstrumentalVolume] = useState(80);
 
-  const karaokePlayerRef = useRef<any>(null);
-
-  useEffect(() => {
-    if (window.YT && song) {
-      // Destroy existing player if any
-      if (karaokePlayerRef.current?.destroy) {
-        karaokePlayerRef.current.destroy();
-      }
-
-      karaokePlayerRef.current = new window.YT.Player('yt-karaoke-player', {
-        height: '0',
-        width: '0',
-        videoId: song.ytInstrumentalId,
-        playerVars: {
-          playsinline: 1,
-          controls: 0,
-          disablekb: 1,
-          fs: 0,
-          rel: 0,
-          autoplay: 0
-        },
-        events: {
-          onReady: (event: any) => {
-            console.log('Karaoke player ready');
-            event.target.setVolume(instrumentalVolume);
-            // Don't autoplay, wait for user to start session
-          },
-          onStateChange: (event: any) => {
-            console.log('Player state:', event.data);
-          },
-          onError: (event: any) => {
-            console.error('YouTube player error:', event.data);
-          }
-        }
-      });
-    }
-    return () => {
-      if (karaokePlayerRef.current?.destroy) {
-        karaokePlayerRef.current.destroy();
-        karaokePlayerRef.current = null;
-      }
-    };
-  }, [song]);
-
-  // Update volume when changed
-  useEffect(() => {
-    if (karaokePlayerRef.current?.setVolume) {
-      karaokePlayerRef.current.setVolume(instrumentalVolume);
-    }
-  }, [instrumentalVolume]);
+  // ReactPlayer handles playback declaratively via props
 
   useEffect(() => {
     let interval: any;
     let progressInterval: any;
-    if (state.isActive && song?.lyrics) {
-      karaokePlayerRef.current?.playVideo?.();
+    if (state.isActive) {
+      // Logic for lyrics progression
       const lineDuration = 5000;
+      const lyricsCount = (song?.lyrics && song.lyrics.length > 0) ? song.lyrics.length : 4; // Fallback to 4 lines
       interval = setInterval(() => {
-        setLyricsIndex((prev) => (prev + 1) % song.lyrics!.length);
+        setLyricsIndex((prev) => (prev + 1) % lyricsCount);
         setLineProgress(0);
         setState(prev => ({ ...prev, score: Math.min(100, prev.score + Math.random() * 5) }));
       }, lineDuration);
       progressInterval = setInterval(() => {
         setLineProgress(p => Math.min(100, p + (100 / (lineDuration / 50))));
       }, 50);
-    } else {
-      karaokePlayerRef.current?.pauseVideo?.();
     }
     return () => { clearInterval(interval); clearInterval(progressInterval); };
   }, [state.isActive, song]);
@@ -119,7 +70,7 @@ export const KaraokeStudio: React.FC<Props> = ({ song, isSocialMode = false, onC
   };
 
   const handleFinish = async () => {
-    karaokePlayerRef.current?.pauseVideo?.();
+    // ReactPlayer stops automatically when state.isActive becomes false
     setState(prev => ({ ...prev, isActive: false, recording: false }));
     if (!song) return;
 
@@ -152,7 +103,17 @@ export const KaraokeStudio: React.FC<Props> = ({ song, isSocialMode = false, onC
 
   if (!song) return null;
 
-  const currentLyric = song.lyrics[lyricsIndex];
+  // Fallback lyrics if song doesn't have any
+  const lyrics = song.lyrics && song.lyrics.length > 0
+    ? song.lyrics
+    : [
+      "♪ Sing along with the music ♪",
+      "♪ Feel the rhythm and let go ♪",
+      "♪ Your voice is beautiful ♪",
+      "♪ Keep singing! ♪"
+    ];
+
+  const currentLyric = lyrics[lyricsIndex % lyrics.length];
   const isDark = theme === 'dark';
 
   const renderLyrics = (text: string, progress: number) => {
@@ -171,7 +132,16 @@ export const KaraokeStudio: React.FC<Props> = ({ song, isSocialMode = false, onC
 
   return (
     <div className={`absolute inset-0 z-50 ${isDark ? 'bg-black' : 'bg-white'} flex flex-col p-4 md:p-8 animate-in fade-in slide-in-from-bottom-10 duration-700 backdrop-blur-3xl overflow-y-auto scrollbar-hide`}>
-      <div id="yt-karaoke-player" className="absolute -top-[1000px] pointer-events-none opacity-0"></div>
+      {/* Hidden ReactPlayer for Instrumental (Technically visible for browser policy) */}
+      <div style={{ position: 'fixed', bottom: 0, right: 0, width: 1, height: 1, opacity: 0.001, pointerEvents: 'none', zIndex: -1 }}>
+        <ReactPlayer
+          url={`https://www.youtube.com/watch?v=${song.ytInstrumentalId}`}
+          playing={state.isActive}
+          volume={instrumentalVolume / 100}
+          width="100%"
+          height="100%"
+        />
+      </div>
       <div className="max-w-7xl mx-auto w-full flex flex-col gap-6 relative z-10 min-h-full">
         <div className={`sticky top-0 z-50 flex justify-between items-center ${isDark ? 'bg-zinc-900/80 border-white/5' : 'bg-zinc-100/80 border-zinc-200'} p-5 rounded-[2.5rem] border backdrop-blur-xl shadow-2xl`}>
           <div className="flex items-center gap-4">

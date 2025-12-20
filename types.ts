@@ -13,6 +13,7 @@ export interface Song {
   lyrics: string[];
   ytId: string; // YouTube Video ID for the main song
   ytInstrumentalId: string; // YouTube Video ID for the instrumental version
+  audioUrl?: string; // Direct audio URL for HTML5 playback
   bpm?: number;
   key?: string;
 }

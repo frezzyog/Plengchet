@@ -18,8 +18,19 @@
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
   }
 }
 
@@ -28,6 +39,7 @@
     transform: scale(0.95);
     opacity: 0;
   }
+
   to {
     transform: scale(1);
     opacity: 1;
@@ -39,10 +51,47 @@
     transform: translateY(20px);
     opacity: 0;
   }
+
   to {
     transform: translateY(0);
     opacity: 1;
   }
+}
+
+/* Rhythm Animations for Loading Screen */
+@keyframes flow-wave {
+  0% {
+    transform: translateX(-50%) translateY(0) scaleY(1);
+    opacity: 0.3;
+  }
+
+  50% {
+    transform: translateX(0%) translateY(-20px) scaleY(0.8);
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: translateX(50%) translateY(0) scaleY(1);
+    opacity: 0.3;
+  }
+}
+
+@keyframes flow-rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-flow-wave {
+  animation: flow-wave 4s ease-in-out infinite alternate;
+}
+
+.animate-spin-slow {
+  animation: flow-rotate 8s linear infinite;
 }
 
 .animate-in {

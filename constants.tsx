@@ -11,11 +11,16 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Pop',
     ytId: 'tQ0yjYUFKAE',
     ytInstrumentalId: 'fO_k_E5WzGg',
+    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
     lyrics: [
-      "I got my peaches out in Georgia",
-      "I get my weed from California",
-      "I took my chick up to the North, yeah",
-      "I get my light right from the source, yeah"
+      "I got my friends in the summer breeze",
+      "Dancing free underneath the trees",
+      "Sweet like honey, pure delight",
+      "Everything just feels so right",
+      "Living life in paradise",
+      "Every moment, rolling dice",
+      "Hearts are light and spirits high",
+      "Watch the world go passing by"
     ],
     bpm: 90
   },
@@ -28,11 +33,16 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Hip-Hop',
     ytId: 'ePaHG6g7uFw',
     ytInstrumentalId: 'Xp_n43p3p6s',
+    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
     lyrics: [
-      "I'm a savage (yeah)",
-      "Classy, bougie, ratchet (yeah)",
-      "Sassy, moody, nasty (hey, hey, hey)",
-      "Acting stupid, what's happening? (Woah, woah)"
+      "I'm feeling fierce and oh so wild",
+      "Confidence running like a river for miles",
+      "Step into the room with that energy",
+      "Nobody gonna mess with me",
+      "I'm a boss, yeah I run the show",
+      "Watch me shine, watch me glow",
+      "Living life on my own terms",
+      "That's the lesson that you gotta learn"
     ],
     bpm: 84
   },
@@ -45,11 +55,16 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Rock',
     ytId: 'bpOSxM0rNPM',
     ytInstrumentalId: 'E1_BOnuT3S4',
+    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
     lyrics: [
-      "Have you got colour in your cheeks?",
-      "Do you ever get that fear that you can't shift the tide",
-      "That sticks around like something's in your teeth?",
-      "Are there some aces up your sleeve?"
+      "Do I wanna know what's on your mind?",
+      "Are you thinking 'bout me all the time?",
+      "Mystery dancing in the dark",
+      "Playing games with every heart",
+      "Questions circling round and round",
+      "In this maze we both are bound",
+      "Tell me now or let me go",
+      "Do I really wanna know?"
     ],
     bpm: 85
   },
@@ -62,11 +77,16 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Cinematic',
     ytId: 'TdrL3QxjyVw',
     ytInstrumentalId: '6OEq40q-i0I',
+    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
     lyrics: [
-      "Kiss me hard before you go",
-      "Summertime sadness",
-      "I just wanted you to know",
-      "That baby, you the best"
+      "Summer days are fading fast",
+      "Memories of a golden past",
+      "Melancholy in the breeze",
+      "Whispers through the willow trees",
+      "Kiss me in the pouring rain",
+      "Dancing through this bittersweet pain",
+      "Summertime won't last forever",
+      "Hold me close, now or never"
     ],
     bpm: 110
   },
@@ -79,11 +99,16 @@ export const MOCK_SONGS: Song[] = [
     genre: 'R&B',
     ytId: 'uzS3WG6KryU',
     ytInstrumentalId: 'pU9k5M8PAnc',
+    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3',
     lyrics: [
-      "That's the way everyday goes",
-      "Every time black and white",
-      "If it's all in the pink",
-      "If it's all in the white"
+      "Colors blending soft and smooth",
+      "Pink and white, a gentle groove",
+      "Drifting through the afternoon",
+      "Lost in this nostalgic tune",
+      "Memories like watercolor paint",
+      "In your eyes I see no complaint",
+      "Simple moments, pure and true",
+      "All I need is time with you"
     ],
     bpm: 80
   },
@@ -96,11 +121,16 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Synthwave',
     ytId: 'yEG2VTHS9yg',
     ytInstrumentalId: 'Pz8yXmDqC4A',
+    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3',
     lyrics: [
-      "I know I dream about her all day",
-      "I think about her with my eyes closed",
-      "Ashed my blunt and then I dose off",
-      "Now I'm back to dreamin'"
+      "Neon lights and city dreams",
+      "Nothing's ever what it seems",
+      "Floating through the cosmic haze",
+      "Living in a purple daze",
+      "Electric colors in my mind",
+      "Leave the world and all behind",
+      "Trip into the unknown space",
+      "Find yourself in this embrace"
     ],
     bpm: 75
   },
@@ -113,11 +143,16 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Lo-Fi',
     ytId: '5qap5aO4i9A',
     ytInstrumentalId: '5qap5aO4i9A',
+    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3',
     lyrics: [
-      "(Instrumental Lofi vibes)",
-      "Rain hitting the window pane",
-      "Steam rising from the mug",
-      "Peace in the quiet hours"
+      "Late night coffee by my side",
+      "City sleeps but I'm alive",
+      "Gentle beats and mellow tones",
+      "In this moment I'm not alone",
+      "Study lights and cozy vibes",
+      "Where my peaceful mind resides",
+      "Lo-fi rhythms calm my soul",
+      "Making broken pieces whole"
     ],
     bpm: 70
   },
@@ -130,11 +165,16 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Synthwave',
     ytId: '4NRXx6U8ABQ',
     ytInstrumentalId: 'X_8XW9jJpB0',
+    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3',
     lyrics: [
-      "I've been on my own for long enough",
-      "Maybe you can show me how to love, maybe",
-      "I'm going through withdrawals",
-      "You don't even have to do too much"
+      "Racing through the city streets tonight",
+      "Chasing shadows in the neon light",
+      "Heart is beating like a drum",
+      "Feel the rhythm, here it comes",
+      "Blinded by the glow around",
+      "Lost and never to be found",
+      "Electric energy so high",
+      "Reaching for the midnight sky"
     ],
     bpm: 171
   },
@@ -147,11 +187,16 @@ export const MOCK_SONGS: Song[] = [
     genre: 'R&B',
     ytId: 'MSRcC626prw',
     ytInstrumentalId: 'XlD0R9h1w-Q',
+    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3',
     lyrics: [
-      "I'm still a fan even though I was salty",
-      "Hate to see you with some other broad, know you happy",
-      "Hate to see you happy if I'm not the one driving",
-      "I'm so mature, I'm so mature"
+      "Heartbreak turning into rage",
+      "Writing lyrics on this page",
+      "Love gone wrong, what can I say?",
+      "Better watch out, better stay away",
+      "Emotions running way too deep",
+      "Promises I couldn't keep",
+      "Drama like a movie scene",
+      "This is what you made of me"
     ],
     bpm: 89
   }
