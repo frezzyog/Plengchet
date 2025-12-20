@@ -248,9 +248,12 @@ const App: React.FC = () => {
         const { error } = await supabase.auth.signUp({
           email: emailInput,
           password: passwordInput,
-          options: { data: { username: usernameInput } }
+          options: {
+            data: { username: usernameInput },
+            emailRedirectTo: undefined // Disable email confirmation
+          }
         });
-        if (error) alert(error.message); else alert("Verification email sent!");
+        if (error) alert(error.message); else alert("Account created successfully! You can now login.");
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email: emailInput, password: passwordInput });
         if (error) alert(error.message);
